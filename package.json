@@ -1,0 +1,13 @@
+﻿{
+  "name": "museum-of-failures",
+  "version": "1.0.0",
+  "description": "失败博物馆 - 中文失败复盘社区",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "sql.js": "^1.11.0"
+  }
+}

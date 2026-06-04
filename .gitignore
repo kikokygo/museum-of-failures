@@ -1,0 +1,4 @@
+﻿node_modules/
+museum.db
+.DS_Store
+*.log

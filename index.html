@@ -1,0 +1,169 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>失败博物馆</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#home" class="logo">🏛 失败博物馆</a>
+    <div class="nav-links">
+      <a href="#browse" class="nav-link">展品</a>
+      <a href="#" class="nav-link" data-nav-cat="创业副业">创业</a>
+      <a href="#" class="nav-link" data-nav-cat="职场项目">职场</a>
+      <a href="#" class="nav-link" data-nav-cat="投资理财">投资</a>
+      <a href="#" class="nav-link" data-nav-cat="学习考证">学习</a>
+      <a href="#" class="nav-link" data-nav-cat="产品开发">产品</a>
+      <a href="#" class="nav-link" data-nav-cat="生活尝试">生活</a>
+      <a href="#submit" class="btn btn--small btn--primary">提交复盘</a>
+    </div>
+  </div>
+</nav>
+
+<main id="app">
+
+  <!-- HOME -->
+  <section id="home" class="view active">
+    <div class="hero">
+      <p class="hero__tag">收藏失败，分享经验</p>
+      <h1>这里没有<span>成功学</span>，<br>只有真实发生过的<span>故事</span></h1>
+      <p class="hero__desc">中文世界第一个专注于失败经历复盘的社区。<br>你不是在展示失败——你是在提供一份经过验证的避坑报告。</p>
+      <div class="hero__btns">
+        <a href="#browse" class="btn btn--secondary" title="浏览所有复盘展品，按分类筛选">浏览复盘</a>
+        <a href="#submit" class="btn btn--primary" title="用五位一体框架，匿名分享你的失败经历">我复盘了一次失败经历</a>
+      </div>
+      <div class="hero__stats" id="hero-stats">
+        <div class="stat-card" data-filter="all"><strong id="s-total">0</strong><span>累计复盘</span><small id="s-today">今日 +0</small></div>
+        <div class="stat-card" data-filter="all-reads"><strong id="s-reads">0</strong><span>累计阅读</span><small>避坑参考</small></div>
+        <div class="stat-card" data-filter="all-saves"><strong id="s-saves">0</strong><span>收藏次数</span><small>社区认可</small></div>
+        <div class="stat-card" data-filter="all-visitors"><strong id="s-visitors">0</strong><span>人来过</span><small>累计访客</small></div>
+      </div>
+    </div>
+
+    <div class="selling">
+      <div class="selling__head"><h2>为什么是「失败博物馆」？</h2><p>市面上不缺「发帖的地方」——知乎、小红书、V2EX 都可以。<br>但缺少一个<b>安全的、结构化的、专为复盘而生的空间</b>。</p></div>
+      <div class="selling__grid">
+        <div class="sell-card"><div class="sell-card__icon">🎭</div><div class="sell-card__body"><h3>匿名复盘，安全感拉满</h3><p>你可以完全匿名，或者取一个花名。<br>没有人知道你是谁——大家只关心你从中学到了什么。</p><ul><li>不需要绑定手机号、社交账号</li><li>不需要暴露公司名称、真实姓名</li><li>专注经历本身，而非身份标签</li></ul></div></div>
+        <div class="sell-card"><div class="sell-card__icon">📋</div><div class="sell-card__body"><h3>五位一体，强迫你深度思考</h3><p>不是随便写几段话发出去——我们提供了一个结构化的复盘框架。</p><ul><li>🎯 <b>目标</b>：你当初想做什么？</li><li>💰 <b>投入</b>：你付出了什么？</li><li>📉 <b>结果</b>：实际发生了什么？</li><li>💥 <b>复盘</b>：核心问题出在哪？</li><li>💡 <b>经验</b>：你学到了什么？</li></ul></div></div>
+        <div class="sell-card"><div class="sell-card__icon">📚</div><div class="sell-card__body"><h3>不止是社区，更是一个避坑知识库</h3><p>所有复盘按分类和阶段沉淀。你想做副业？先看看别人踩过什么坑。</p><ul><li>按分类和阶段筛选，精准定位</li><li>关键词搜索，快速查找</li><li>每一条经验都是真金白银换来的</li></ul></div></div>
+      </div>
+      <div class="selling__bottom"><p>你愿意成为点亮那盏灯的人吗？</p></div>
+    </div>
+  </section>
+
+  <!-- BROWSE -->
+  <section id="browse" class="view">
+    <a href="#" class="back-bar" id="back-browse">← 返回首页</a>
+    <div class="page-head"><h2>复盘展品</h2><p>每一件展品都是一次认真的失败经历复盘</p></div>
+
+    <!-- sort -->
+    <div class="sortbar-row">
+      <div class="sort-options">
+        <button class="sort-btn active" data-sort="newest">最新发布</button>
+        <button class="sort-btn" data-sort="saves">高收藏</button>
+        <button class="sort-btn" data-sort="reads">高浏览</button>
+        <button class="sort-btn" data-sort="hot">热门精选</button>
+      </div>
+    </div>
+
+    <!-- filters -->
+    <div class="filters">
+      <div class="filter-tags" id="filter-tags-cat">
+        <span class="filter-label">分类：</span>
+        <button class="tag-chip active" data-tag-cat="">全部</button>
+        <button class="tag-chip" data-tag-cat="创业副业">创业</button>
+        <button class="tag-chip" data-tag-cat="职场项目">职场</button>
+        <button class="tag-chip" data-tag-cat="投资理财">投资</button>
+        <button class="tag-chip" data-tag-cat="学习考证">学习</button>
+        <button class="tag-chip" data-tag-cat="产品开发">产品</button>
+        <button class="tag-chip" data-tag-cat="生活尝试">生活</button>
+      </div>
+      <div class="filter-tags" id="filter-tags-stage">
+        <span class="filter-label">阶段：</span>
+        <button class="tag-chip active" data-tag-stage="">全部</button>
+        <button class="tag-chip" data-tag-stage="prepare">筹备期</button>
+        <button class="tag-chip" data-tag-stage="executing">执行中</button>
+        <button class="tag-chip" data-tag-stage="failed">收尾失败</button>
+      </div>
+      <div class="filter-search-row">
+        <input type="text" id="f-search" placeholder="搜索复盘内容，例如：副业、创业、产品开发、职场…">
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <!-- empty -->
+    <div class="empty" id="empty-browse">
+      <p>🏛</p><h3>目前展品较少</h3><p>快来发布你的失败复盘，成为首条精品内容。</p>
+      <a href="#submit" class="btn btn--primary">提交我的复盘</a>
+    </div>
+
+    <!-- pagination -->
+    <div class="pagination" id="pagination"></div>
+  </section>
+
+  <!-- SUBMIT -->
+  <section id="submit" class="view">
+    <a href="#" class="back-bar" id="back-submit">← 返回首页</a>
+    <div class="page-head" id="submit-head"><h2>复盘一次失败经历</h2><p>你不是在展示失败——你是在记录一次有意义的尝试。</p></div>
+    <form id="form" class="form">
+      <div class="form__section">
+        <h3>身份</h3>
+        <p class="form-hint">匿名全站隐藏个人信息，花名可自定义昵称展示</p>
+        <div class="form__row">
+          <label class="radio-label"><input type="radio" name="identity" value="anonymous" checked> 🕴 匿名</label>
+          <label class="radio-label"><input type="radio" name="identity" value="pseudonym"> 🎭 花名</label>
+          <input type="text" id="pseudonym" placeholder="输入你的花名…" maxlength="20" style="display:none">
+        </div>
+      </div>
+      <div class="form__section">
+        <h3>经历信息</h3>
+        <div class="form__row cols-3">
+          <div><label>项目名称 *</label><input type="text" id="project" required placeholder="给这次经历起个名字"></div>
+          <div><label>分类 *</label><select id="category" required><option value="">选择分类</option><option value="创业副业">创业副业</option><option value="职场项目">职场项目</option><option value="投资理财">投资理财</option><option value="学习考证">学习考证</option><option value="产品开发">产品开发</option><option value="生活尝试">生活尝试</option><option value="__custom__">自定义…</option></select><input type="text" id="category-custom" placeholder="输入自定义分类" style="display:none;margin-top:6px;width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--bg3);background:var(--bg);color:var(--fg);font-size:.88rem;font-family:var(--font)"></div>
+          <div><label>阶段 *</label><select id="stage" required><option value="">选择阶段</option><option value="prepare">筹备期</option><option value="executing">执行中</option><option value="failed">收尾失败</option></select></div>
+        </div>
+        <div class="form__row">
+          <div style="width:100%"><label>一句话摘要 <span class="required">*</span><small>（在展品卡片上展示）</small></label><input type="text" id="summary" required placeholder="用一句话概括：花50万做了个没人用的SaaS" maxlength="100"><span class="char-count" id="summary-count">0/100</span></div>
+        </div>
+      </div>
+      <div class="form__section">
+        <h3>附件 <small>（可选：上传相关文档）</small></h3>
+        <p class="form-hint">支持 Word、Excel、PPT、PDF，单文件不超过 2MB</p>
+        <div class="file-upload">
+          <label class="file-label" for="file-input" id="file-label">📎 选择文件</label>
+          <input type="file" id="file-input" accept=".doc,.docx,.xls,.xlsx,.ppt,.pptx,.pdf" multiple style="display:none">
+          <span class="file-hint" id="file-hint">未选择文件</span>
+        </div>
+        <div class="file-list" id="file-list"></div>
+      </div><div class="form__section">
+        <h3>复盘框架</h3>
+        <div class="field-block"><div class="field-num">1</div><div class="field-body"><label>🎯 目标 <span>你最初想达成什么？</span></label><textarea id="goal" rows="3" required placeholder="例如：看到下沉市场电商的机会，想把源头工厂的尾货直接卖给三四线用户，目标月销 10 万单" maxlength="2000"></textarea><span class="char-count" id="goal-count">0/2000</span></div></div>
+        <div class="field-block"><div class="field-num">2</div><div class="field-body"><label>💰 投入 <span>你付出了什么？</span></label><textarea id="input" rows="3" required placeholder="例如：和朋友两人全职，投入了 8 个月和 30 万积蓄，融过一次种子轮 100 万" maxlength="2000"></textarea><span class="char-count" id="input-count">0/2000</span></div></div>
+        <div class="field-block"><div class="field-num">3</div><div class="field-body"><label>📉 结果 <span>实际发生了什么？</span></label><textarea id="result" rows="3" required placeholder="例如：上线 3 个月日活不到 200，复购率只有 5%，供应商也跑了。最终在亏完融资后关停" maxlength="2000"></textarea><span class="char-count" id="result-count">0/2000</span></div></div>
+        <div class="field-block"><div class="field-num err">4</div><div class="field-body"><label>💥 复盘 <span>核心问题出在哪？</span></label><textarea id="mistake" rows="4" required placeholder="例如：我们根本没验证用户愿不愿意付费，就砸钱做了完整产品。做了一堆没人要的功能，本质是闭门造车" maxlength="2000"></textarea><span class="char-count" id="mistake-count">0/2000</span></div></div>
+        <div class="field-block"><div class="field-num ok">5</div><div class="field-body"><label>💡 经验 <span>你学到了什么？</span></label><textarea id="lesson" rows="4" required placeholder="例如：1. 先卖再做的原则不能破，2. 找到 10 个愿意付费的用户再写代码，3. 供应链比想象中重要十倍" maxlength="2000"></textarea><span class="char-count" id="lesson-count">0/2000</span></div></div>
+      </div>
+      <div class="form__actions"><button type="submit" class="btn btn--primary btn--lg">🏛 提交复盘</button><p>提交即表示同意匿名分享。你的复盘将成为后来者的路标。</p></div>
+    </form>
+    <div class="success-msg" id="success" style="display:none"><p>✅</p><h3>复盘已提交</h3><p>感谢你为后来者点亮一盏灯。</p><a href="#browse" class="btn btn--primary">查看复盘展品</a></div>
+  </section>
+
+  <!-- DETAIL -->
+  <section id="detail" class="view">
+    <a href="#" class="back-bar" id="back-detail">← 返回</a>
+    <div id="detail-content"></div>
+  </section>
+
+</main>
+
+<footer><p>失败博物馆 · 每一次复盘，都值得被认真对待 · <a href="#" id="reset-all" style="color:var(--fg3);font-size:.7rem">重置数据</a></p></footer>
+<script src="app.js"></script>
+</body>
+</html>
+
+
